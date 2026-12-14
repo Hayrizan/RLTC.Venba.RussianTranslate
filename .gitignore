@@ -1,0 +1,32 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+dist/
+releases/
+[Tt]est[Rr]esults/
+*.dll
+*.pdb
+*.zip
+*.7z
+
+# Reference binaries, dumps and local diagnostics
+analysis/
+BepInEx/
+Venba_Data/
+*.log
+*.dmp
+*.bak
+*.sav
+*.ach
+
+# Editor and local environment
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+Thumbs.db
+.DS_Store

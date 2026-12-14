@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <AssemblyName>RTLC.Venba.RussianTranslate</AssemblyName>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RTLC.Venba.RussianTranslate</RootNamespace>
+    <ManagedDir>$(GameDir)\Venba_Data\Managed</ManagedDir>
+    <BepInExCore Condition="'$(BepInExCore)' == ''">$(GameDir)\BepInEx\core</BepInExCore>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <OutputPath>$(MSBuildProjectDirectory)\bin\$(Configuration)</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+    <Compile Include="CyrillicFonts.cs" />
+    <Compile Include="SpriteTranslations.cs" />
+    <Compile Include="BookPageInsets.cs" />
+    <Compile Include="DialogueLayout.cs" />
+    <Compile Include="IngredientLabels.cs" />
+    <Compile Include="RasamPuzzle.cs" Condition="Exists('RasamPuzzle.cs')" />
+    <Compile Include="CreditsLayout.cs" Condition="Exists('CreditsLayout.cs')" />
+    <EmbeddedResource Include="Russian.xml">
+      <LogicalName>Russian.xml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fonts\RTLC-Lemon-Cyrillic.otf"><LogicalName>RTLC-Lemon-Cyrillic.otf</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Fonts\RTLC-Bebas-Cyrillic.otf"><LogicalName>RTLC-Bebas-Cyrillic.otf</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="IngredientLabels.xml"><LogicalName>IngredientLabels.xml</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Sprites\Localized\*.png"><LogicalName>Sprite.%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+    <GameReference Include="$(ManagedDir)\mscorlib.dll;$(ManagedDir)\System.dll;$(ManagedDir)\System.Core.dll;$(ManagedDir)\System.Xml.dll;$(ManagedDir)\netstandard.dll" />
+    <GameReference Include="$(ManagedDir)\UnityEngine.dll;$(ManagedDir)\UnityEngine.CoreModule.dll;$(ManagedDir)\UnityEngine.ImageConversionModule.dll;$(ManagedDir)\UnityEngine.TextCoreModule.dll;$(ManagedDir)\UnityEngine.TextRenderingModule.dll;$(ManagedDir)\UnityEngine.UIModule.dll;$(ManagedDir)\UnityEngine.UI.dll;$(ManagedDir)\Unity.TextMeshPro.dll" />
+    <GameReference Include="$(ManagedDir)\3rdParty.dll;$(ManagedDir)\Scripts.dll;$(ManagedDir)\YarnSpinner.dll;$(ManagedDir)\YarnSpinner.Unity.dll;$(BepInExCore)\BepInEx.dll;$(BepInExCore)\0Harmony.dll" />
+  </ItemGroup>
+  <!-- Compile against the Mono assemblies shipped with Venba. No Unity Editor or SDK is required. -->
+  <Target Name="Build">
+    <Error Condition="'$(GameDir)' == '' Or !Exists('$(ManagedDir)\YarnSpinner.Unity.dll')" Text="Pass /p:GameDir=... pointing to the Venba folder containing Venba.exe." />
+    <Error Condition="!Exists('$(BepInExCore)\BepInEx.dll')" Text="Install BepInEx 5 x86 or pass /p:BepInExCore=... pointing to its core directory." />
+    <MakeDir Directories="$(OutputPath)" />
+    <Csc Sources="@(Compile)" References="@(GameReference)" Resources="@(EmbeddedResource)" NoConfig="true" NoStandardLib="true" Optimize="true" TargetType="library" Platform="AnyCPU" OutputAssembly="$(OutputPath)\$(AssemblyName).dll" />
+  </Target>
+</Project>
